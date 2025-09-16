@@ -138,6 +138,7 @@ export default {
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     width: 222px;
     height: 204px;
+    transform: scale(1.9);
 
 
     .logo-image {
