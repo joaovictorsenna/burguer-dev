@@ -1,17 +1,8 @@
-import { defineRouter } from '#q-app/wrappers'
+import { route } from 'quasar/wrappers'
 import { createRouter, createMemoryHistory, createWebHistory, createWebHashHistory } from 'vue-router'
 import routes from './routes'
 
-/*
- * If not building with SSR mode, you can
- * directly export the Router instantiation;
- *
- * The function below can be async too; either use
- * async/await or return a Promise which resolves
- * with the Router instance.
- */
-
-export default defineRouter(function (/* { store, ssrContext } */) {
+export default route(function (/* { store, ssrContext } */) {
   const createHistory = process.env.SERVER
     ? createMemoryHistory
     : (process.env.VUE_ROUTER_MODE === 'history' ? createWebHistory : createWebHashHistory)
@@ -19,12 +10,37 @@ export default defineRouter(function (/* { store, ssrContext } */) {
   const Router = createRouter({
     scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
-
-    // Leave this as is and make changes in quasar.conf.js instead!
-    // quasar.conf.js -> build -> vueRouterMode
-    // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE)
+  })
+
+  // Guard de navegação para rotas protegidas
+  Router.beforeEach((to, from, next) => {
+    // Verificar se a rota requer autenticação
+    if (to.meta.requiresAuth) {
+      // Verificar se o usuário está autenticado
+      const isAuthenticated = checkAuthStatus()
+
+      if (!isAuthenticated) {
+        // Redirecionar para login se não estiver autenticado
+        next({
+          path: '/login',
+          query: { redirect: to.fullPath }
+        })
+      } else {
+        next()
+      }
+    } else {
+      next()
+    }
   })
 
   return Router
 })
+
+// Função auxiliar para verificar status de autenticação
+function checkAuthStatus() {
+  // Aqui você implementaria a lógica de verificação de autenticação
+  // Por exemplo, verificar token no localStorage, Vuex store, etc.
+  const token = localStorage.getItem('auth_token')
+  return !!token
+}
