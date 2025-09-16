@@ -205,7 +205,7 @@ export default {
 
 
   h2 {
-    font-size: 25px;
+    font-size: 30px;
     margin-bottom: 10px;
     font-weight: 300;
     line-height: 1.3;

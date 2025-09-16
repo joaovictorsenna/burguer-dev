@@ -5,7 +5,7 @@
         <div class="col-md-6 col-12 left-side flex flex-center">
           <div class="logo-container text-center">
             <div class="logo-wrapper">
-              <img src="../assets/Logo 1(1).svg" alt="">
+              <img src="../assets/Logo 1(1).svg" alt="" class="logo-image">
             </div>
           </div>
         </div>
@@ -107,6 +107,8 @@ function onSubmit () {
   background-size: cover;
   background-position: center;
   position: relative;
+  height: auto;
+  width: 67%;
 
   &::before {
     content: '';
@@ -131,11 +133,17 @@ function onSubmit () {
     border-radius: 20px;
     transform: rotate(-5deg);
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 222px;
+    height: 204px;
+    transform: scale(1.9);
+
 
     .logo-image {
-      width: 445px;
-      height: 409px;
-      margin-bottom: 20px;
+      display: block;
+      margin: 0 auto;
+      transform: scale(1.3);
+      transform-origin: center;
+      height: 135px;
     }
 
     .logo-text {
